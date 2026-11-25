@@ -62,8 +62,6 @@
       <figure class="card-media"><img src="${p.image}" alt="${esc(p.name)}" loading="lazy"${p.focus ? ` style="object-position:${p.focus}"` : ""} /></figure>
       <div class="card-body">
         <h3>${esc(p.name)}</h3>
-        <p>${esc(p.description)}</p>
-        <ul class="specs">${p.specs.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
         <div class="card-actions">
           <button type="button" class="btn btn-dark" data-book="${p.id}">Consultar fecha</button>
           <button type="button" class="link" data-view="${p.id}">Ver en 3D</button>
@@ -74,7 +72,7 @@
   document.addEventListener("click", (e) => {
     const view = e.target.closest("[data-view]");
     const book = e.target.closest("[data-book]");
-    if (view) { showModel(view.dataset.view); goTo("#showroom"); }
+    if (view) { goTo(`#pieza-${view.dataset.view}`); showModel(view.dataset.view); }
     if (book) { selectProduct(book.dataset.book); goTo("#reservar"); }
   });
 
@@ -125,36 +123,29 @@
   $("#lbClose").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
-  /* ---------- Vista 3D ---------- */
-  const viewer = $("#viewer");
-  const tabs = $("#viewerTabs");
-  let currentModel = "carpa-elegante";
-  tabs.innerHTML = P.map((p) => `<button type="button" role="tab" data-model="${p.id}" aria-selected="false">${esc(p.short)}</button>`).join("");
-  tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-model]"); if (b) showModel(b.dataset.model); });
+  /* ---------- Vista 3D: vitrina que gira sola ---------- */
+  const vitrina = $("#vitrina");
+  vitrina.innerHTML = P.map((p, i) => `
+    <article class="pieza reveal" id="pieza-${p.id}" style="--d:${i * 0.12}s">
+      <div class="pieza-stage">
+        <model-viewer src="${p.model}" poster="${p.poster}" alt="Modelo 3D de ${esc(p.name)} girando"
+          auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none"
+          camera-orbit="30deg 80deg auto" field-of-view="22deg" disable-zoom disable-pan
+          shadow-intensity="1" shadow-softness="1" exposure="1.4" tone-mapping="neutral" environment-image="legacy"
+          loading="lazy" reveal="auto"></model-viewer>
+      </div>
+      <h3>${esc(p.name)}</h3>
+      <button type="button" class="link" data-book="${p.id}">Consultar fecha</button>
+    </article>`).join("");
+  $$(".pieza", vitrina).forEach((el) => revealIO.observe(el));
 
   function showModel(id) {
-    const p = byId(id);
-    if (!p) return;
-    currentModel = id;
-    $$("button", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.model === id));
-    viewer.src = p.model;
-    viewer.alt = `Modelo 3D de ${p.name}`;
+    const el = $(`#pieza-${id}`);
+    if (!el) return;
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
   }
-  viewer.addEventListener("progress", (e) => {
-    const bar = $("#stageProgress");
-    const k = e.detail.totalProgress;
-    bar.style.width = `${Math.round(k * 100)}%`;
-    bar.style.opacity = k >= 1 ? 0 : 1;
-  });
-  viewer.addEventListener("error", () => toast("No se pudo cargar el modelo 3D."));
-  $("#viewerBook").addEventListener("click", () => { selectProduct(currentModel); goTo("#reservar"); });
-  $("#viewerSpin").addEventListener("click", (e) => {
-    const on = !viewer.autoRotate;
-    viewer.autoRotate = on;
-    e.currentTarget.textContent = on ? "Pausar giro" : "Girar";
-    e.currentTarget.setAttribute("aria-pressed", on);
-  });
-  showModel(currentModel);
 
   /* ---------- Calendario y disponibilidad ---------- */
   const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
