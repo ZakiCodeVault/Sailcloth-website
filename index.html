@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sailcloth Eventos · Carpas para eventos en Costa Rica</title>
+  <meta name="description" content="Carpas elegantes, baños de lujo y decoración para bodas, eventos corporativos y celebraciones en todo Costa Rica. Consulta disponibilidad y reserva en línea." />
+  <meta name="theme-color" content="#f7f3ec" />
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tent" viewBox="0 0 160 58">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 34 C20 26 32 16 40 8 C48 14 54 18 60 18 C66 18 72 14 80 8 C88 14 94 18 100 18 C106 18 112 14 120 8 C128 16 140 26 156 34" stroke-width="1.4"/>
+        <path d="M10 34 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0 q7 5 14 0" stroke-width="1.1"/>
+        <path d="M10 36 V54 M38 37 V54 M66 37 V54 M94 37 V54 M122 37 V54 M150 36 V54" stroke-width="1"/>
+        <path d="M40 8 V1.5 l5 2 -5 2 M80 8 V1.5 l5 2 -5 2 M120 8 V1.5 l5 2 -5 2" stroke-width="1"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="logo" aria-label="Sailcloth Eventos, inicio">
+      <svg class="logo-mark" aria-hidden="true"><use href="#tent" /></svg>
+      <span class="logo-word">Sailcloth<small>Eventos</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#productos">Productos</a>
+      <a href="#montajes">Montajes</a>
+      <a href="#showroom">Vista 3D</a>
+      <a href="#reservar">Disponibilidad</a>
+    </nav>
+    <a href="#reservar" class="btn btn-dark nav-cta">Reservar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+      <picture class="hero-bg">
+        <source media="(max-width: 700px)" srcset="public/photos/hero-noche-mobile.jpg?v=2" />
+        <img src="public/photos/hero-noche.jpg?v=2" alt="Carpa Sailcloth iluminada de noche con banquete montado" fetchpriority="high" />
+      </picture>
+      <div class="hero-copy">
+        <p class="label fade">Carpas para eventos · Costa Rica</p>
+        <h1 class="split">Momentos que merecen <em class="accent">su propio cielo</em></h1>
+        <p class="lead fade" style="--d:.5s">Carpas elegantes, baños de lujo y decoración para bodas, eventos corporativos y celebraciones en todo el país.</p>
+        <div class="hero-actions fade" style="--d:.65s">
+          <a href="#reservar" class="btn btn-light">Consultar disponibilidad</a>
+          <a href="#montajes" class="link">Ver montajes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIANZA -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="container trust-grid reveal">
+        <h2 id="trust-title" class="trust-title">No solo montamos eventos, <em>creamos atmósferas.</em></h2>
+        <div>
+          <p class="label">Hemos montado en</p>
+          <ul class="places">
+            <li>Ritz-Carlton <span>Guanacaste</span></li>
+            <li>Los Sueños <span>Herradura</span></li>
+            <li>Centro Israelita <span>Rohrmoser</span></li>
+            <li>Costa Luna <span>Santa Ana</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="section" id="productos" aria-labelledby="prod-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="label">01 — Productos</p>
+          <h2 id="prod-title">Lo que llevamos a tu evento</h2>
+        </header>
+        <div class="cards" id="productList"></div>
+      </div>
+    </section>
+
+    <!-- MONTAJES -->
+    <section class="section section-alt" id="montajes" aria-labelledby="mont-title">
+      <div class="container">
+        <header class="section-head head-row reveal">
+          <div>
+            <p class="label">02 — Montajes reales</p>
+            <h2 id="mont-title">Eventos que ya hicimos realidad</h2>
+          </div>
+          <a class="link" href="https://www.instagram.com/sailcloth_eventos.cr/" target="_blank" rel="noopener">Más en Instagram</a>
+        </header>
+        <div class="mosaic" id="mosaic">
+          <figure class="m-a wipe"><img src="public/photos/atardecer.jpg?v=2" alt="Evento bajo carpa al atardecer frente al mar" /><figcaption>Atardecer frente al mar</figcaption></figure>
+          <figure class="m-b wipe"><img src="public/photos/ritz-guanacaste.jpg?v=2" alt="Carpa montada en el Ritz-Carlton, Guanacaste" /><figcaption>Ritz-Carlton · Guanacaste</figcaption></figure>
+          <figure class="m-c wipe"><img src="public/photos/carpa-noche.jpg?v=2" alt="Carpa velera iluminada de noche con banquete montado" /><figcaption>Banquete nocturno</figcaption></figure>
+          <figure class="m-d wipe"><img src="public/photos/los-suenos.jpg?v=2" alt="Carpas veleras entre palmeras en Los Sueños, Herradura" /><figcaption>Los Sueños · Herradura</figcaption></figure>
+          <figure class="m-e wipe"><img src="public/photos/carpa-elegante.jpg?v=2" alt="Carpa elegante tensada con candelabros" /><figcaption>Carpa elegante</figcaption></figure>
+          <figure class="m-f wipe"><img src="public/photos/carpas-palmeras.jpg?v=2" alt="Carpas veleras en jardín con palmeras" /><figcaption>Montaje en jardín</figcaption></figure>
+          <figure class="m-g wipe"><img src="public/photos/bano-lujo.jpg?v=2" alt="Baño de lujo para eventos con acabado en madera" /><figcaption>Baño de lujo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3D -->
+    <section class="section" id="showroom" aria-labelledby="show-title">
+      <div class="container">
+        <header class="section-head head-row reveal">
+          <div>
+            <p class="label">03 — Vista 3D</p>
+            <h2 id="show-title">Míralo desde todos los ángulos</h2>
+          </div>
+          <div class="tabs" id="viewerTabs" role="tablist" aria-label="Producto en 3D"></div>
+        </header>
+        <div class="stage reveal">
+          <model-viewer id="viewer" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg"
+            camera-orbit="35deg 70deg auto" field-of-view="20deg" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 88deg auto"
+            shadow-intensity="1.2" shadow-softness=".9" exposure="1.1" tone-mapping="aces" environment-image="neutral"
+            interaction-prompt="none" touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" alt="Modelo 3D del producto">
+            <div class="stage-progress" slot="progress-bar"><span id="stageProgress"></span></div>
+            <button slot="ar-button" class="chip ar-btn">Ver en tu espacio (AR)</button>
+          </model-viewer>
+          <div class="stage-foot">
+            <p class="stage-hint">Arrastra para girar · pellizca para acercar</p>
+            <div class="stage-actions">
+              <button class="chip" id="viewerSpin" aria-pressed="true">Pausar giro</button>
+              <button class="btn btn-dark" id="viewerBook">Ver disponibilidad</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAR -->
+    <section class="section section-alt" id="reservar" aria-labelledby="res-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="label">04 — Disponibilidad</p>
+          <h2 id="res-title">Aparta tu fecha</h2>
+          <p class="sub">Elige el producto y las fechas de tu evento, montaje incluido. Te mostramos al instante si está libre.</p>
+        </header>
+
+        <div class="booking reveal">
+          <div class="panel">
+            <div class="pills" id="productPills" role="radiogroup" aria-label="Producto"></div>
+            <div class="cal-head">
+              <button type="button" class="icon-btn" id="calPrev" aria-label="Mes anterior">‹</button>
+              <h3 id="calTitle"></h3>
+              <button type="button" class="icon-btn" id="calNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="cal-grid cal-dow" aria-hidden="true"><span>L</span><span>K</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+            <div class="cal-grid" id="calDays"></div>
+            <ul class="legend">
+              <li><i class="lg-free"></i>Libre</li>
+              <li><i class="lg-few"></i>Pocas unidades</li>
+              <li><i class="lg-busy"></i>Ocupado</li>
+            </ul>
+          </div>
+
+          <form class="panel form" id="bookingForm" novalidate>
+            <div class="status" id="availability" aria-live="polite"></div>
+            <div class="row">
+              <div class="field"><label for="bkName">Nombre</label><input id="bkName" name="name" required autocomplete="name" /></div>
+              <div class="field"><label for="bkPhone">WhatsApp</label><input id="bkPhone" name="phone" type="tel" required autocomplete="tel" placeholder="8888-8888" /></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="bkType">Tipo de evento</label>
+                <select id="bkType" name="eventType"><option>Boda</option><option>XV años</option><option>Corporativo</option><option>Fiesta privada</option><option>Otro</option></select>
+              </div>
+              <div class="field"><label for="bkPlace">Lugar</label><input id="bkPlace" name="place" placeholder="Ej: Santa Ana" /></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="bkGuests">Invitados (aprox.)</label><input id="bkGuests" name="guests" type="number" min="1" inputmode="numeric" /></div>
+              <div class="field" id="qtyField"><label for="bkQty">Unidades</label><input id="bkQty" name="qty" type="number" min="1" value="1" inputmode="numeric" /></div>
+            </div>
+            <button class="btn btn-dark btn-block" type="submit" id="bkSubmit" disabled>Reservar fechas</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACTO + PIE -->
+  <footer class="footer" id="contacto">
+    <div class="container">
+      <div class="footer-top">
+        <h2>¿Planeando tu evento? <em class="script">Conversemos.</em></h2>
+        <a href="https://wa.me/50661505000" target="_blank" rel="noopener" class="btn btn-light">Escribir por WhatsApp</a>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <p class="label">Reservas</p>
+          <a href="https://wa.me/50661505000" target="_blank" rel="noopener">(506) 6150-5000</a>
+        </div>
+        <div>
+          <p class="label">Asesoría de bodas</p>
+          <a href="https://wa.me/50664313800" target="_blank" rel="noopener">(506) 6431-3800</a>
+        </div>
+        <div>
+          <p class="label">Instagram</p>
+          <a href="https://www.instagram.com/sailcloth_eventos.cr/" target="_blank" rel="noopener">@sailcloth_eventos.cr</a>
+        </div>
+        <div>
+          <p class="label">Cobertura</p>
+          <span>Todo Costa Rica</span>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#tent" /></svg><span class="logo-word">Sailcloth<small>Eventos</small></span></span>
+        <p>© <span id="year"></span> Sailcloth Eventos CR</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/50661505000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+  </a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+    <img id="lbImg" alt="" />
+    <p id="lbCap"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/store.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
