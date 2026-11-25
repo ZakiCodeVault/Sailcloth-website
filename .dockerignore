@@ -1,0 +1,6 @@
+.git
+public/hd
+.DS_Store
+README.md
+Dockerfile
+.dockerignore

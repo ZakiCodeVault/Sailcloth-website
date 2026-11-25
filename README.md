@@ -22,3 +22,10 @@ Abrir http://localhost:5173
 - Inventario por producto: `units` en `js/data.js`.
 - Fechas ocupadas: lista `SAILCLOTH_BOOKED` en `js/data.js` (producto, inicio, fin, unidades). Edítala y el calendario se actualiza.
 - Cuando un cliente reserva, el sitio valida el cupo día por día, bloquea esas fechas en su navegador y abre WhatsApp con el resumen para confirmar. Para que otros clientes las vean ocupadas, agrégalas a `SAILCLOTH_BOOKED`.
+
+## Despliegue con Docker / Coolify
+
+El `Dockerfile` sirve el sitio estático con nginx en el puerto 80.
+
+- En Coolify: *New Resource → Public Repository* (o GitHub App), Build Pack **Dockerfile**, puerto expuesto **80**.
+- Local: `docker build -t sailcloth . && docker run -p 8080:80 sailcloth` → http://localhost:8080
