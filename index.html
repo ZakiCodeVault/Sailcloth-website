@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
@@ -44,8 +44,8 @@
     <!-- INICIO -->
     <section class="hero" id="inicio">
       <picture class="hero-bg">
-        <source media="(max-width: 700px)" srcset="public/photos/hero-noche-mobile.jpg?v=3" />
-        <img src="public/photos/hero-noche.jpg?v=3" alt="Carpa Sailcloth iluminada de noche con banquete montado" fetchpriority="high" />
+        <source media="(max-width: 700px)" srcset="public/photos/hero-noche-mobile.jpg?v=4" />
+        <img src="public/photos/hero-noche.jpg?v=4" alt="Carpa Sailcloth iluminada de noche con banquete montado" fetchpriority="high" />
       </picture>
       <div class="hero-copy">
         <p class="label fade">Carpas para eventos · Costa Rica</p>
@@ -95,13 +95,13 @@
           <a class="link" href="https://www.instagram.com/sailcloth_eventos.cr/" target="_blank" rel="noopener">Más en Instagram</a>
         </header>
         <div class="mosaic" id="mosaic">
-          <figure class="m-a wipe"><img src="public/photos/atardecer.jpg?v=3" alt="Evento bajo carpa al atardecer frente al mar" /><figcaption>Atardecer frente al mar</figcaption></figure>
-          <figure class="m-b wipe"><img src="public/photos/ritz-guanacaste.jpg?v=3" alt="Carpa montada en el Ritz-Carlton, Guanacaste" /><figcaption>Ritz-Carlton · Guanacaste</figcaption></figure>
-          <figure class="m-c wipe"><img src="public/photos/carpa-noche.jpg?v=3" alt="Carpa velera iluminada de noche con banquete montado" /><figcaption>Banquete nocturno</figcaption></figure>
-          <figure class="m-d wipe"><img src="public/photos/los-suenos.jpg?v=3" alt="Carpas veleras entre palmeras en Los Sueños, Herradura" /><figcaption>Los Sueños · Herradura</figcaption></figure>
-          <figure class="m-e wipe"><img src="public/photos/carpa-elegante.jpg?v=3" alt="Carpa elegante tensada con candelabros" /><figcaption>Carpa elegante</figcaption></figure>
-          <figure class="m-f wipe"><img src="public/photos/carpas-palmeras.jpg?v=3" alt="Carpas veleras en jardín con palmeras" /><figcaption>Montaje en jardín</figcaption></figure>
-          <figure class="m-g wipe"><img src="public/photos/bano-lujo.jpg?v=3" alt="Baño de lujo para eventos con acabado en madera" /><figcaption>Baño de lujo</figcaption></figure>
+          <figure class="m-a wipe"><img src="public/photos/atardecer.jpg?v=4" alt="Evento bajo carpa al atardecer frente al mar" /><figcaption>Atardecer frente al mar</figcaption></figure>
+          <figure class="m-b wipe"><img src="public/photos/ritz-guanacaste.jpg?v=4" alt="Carpa montada en el Ritz-Carlton, Guanacaste" /><figcaption>Ritz-Carlton · Guanacaste</figcaption></figure>
+          <figure class="m-c wipe"><img src="public/photos/carpa-noche.jpg?v=4" alt="Carpa velera iluminada de noche con banquete montado" /><figcaption>Banquete nocturno</figcaption></figure>
+          <figure class="m-d wipe"><img src="public/photos/los-suenos.jpg?v=4" alt="Carpas veleras entre palmeras en Los Sueños, Herradura" /><figcaption>Los Sueños · Herradura</figcaption></figure>
+          <figure class="m-e wipe"><img src="public/photos/carpa-elegante.jpg?v=4" alt="Carpa elegante tensada con candelabros" /><figcaption>Carpa elegante</figcaption></figure>
+          <figure class="m-f wipe"><img src="public/photos/carpas-palmeras.jpg?v=4" alt="Carpas veleras en jardín con palmeras" /><figcaption>Montaje en jardín</figcaption></figure>
+          <figure class="m-g wipe"><img src="public/photos/bano-lujo.jpg?v=4" alt="Baño de lujo para eventos con acabado en madera" /><figcaption>Baño de lujo</figcaption></figure>
         </div>
       </div>
     </section>
@@ -135,32 +135,22 @@
             </div>
             <div class="cal-grid cal-dow" aria-hidden="true"><span>L</span><span>K</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
             <div class="cal-grid" id="calDays"></div>
-            <ul class="legend">
-              <li><i class="lg-free"></i>Libre</li>
-              <li><i class="lg-few"></i>Pocas unidades</li>
-              <li><i class="lg-busy"></i>Ocupado</li>
-            </ul>
           </div>
 
-          <form class="panel form" id="bookingForm" novalidate>
+          <div class="panel form" id="bookingForm">
             <div class="status" id="availability" aria-live="polite"></div>
             <div class="row">
-              <div class="field"><label for="bkName">Nombre</label><input id="bkName" name="name" required autocomplete="name" /></div>
-              <div class="field"><label for="bkPhone">WhatsApp</label><input id="bkPhone" name="phone" type="tel" required autocomplete="tel" placeholder="8888-8888" /></div>
-            </div>
-            <div class="row">
               <div class="field"><label for="bkType">Tipo de evento</label>
-                <select id="bkType" name="eventType"><option>Boda</option><option>XV años</option><option>Corporativo</option><option>Fiesta privada</option><option>Otro</option></select>
+                <select id="bkType"><option>Boda</option><option>XV años</option><option>Corporativo</option><option>Fiesta privada</option><option>Otro</option></select>
               </div>
-              <div class="field"><label for="bkPlace">Lugar</label><input id="bkPlace" name="place" placeholder="Ej: Santa Ana" /></div>
+              <div class="field"><label for="bkPlace">Lugar</label><input id="bkPlace" placeholder="Ej: Santa Ana" /></div>
             </div>
             <div class="row">
-              <div class="field"><label for="bkGuests">Invitados (aprox.)</label><input id="bkGuests" name="guests" type="number" min="1" inputmode="numeric" /></div>
-              <div class="field" id="qtyField"><label for="bkQty">Unidades</label><input id="bkQty" name="qty" type="number" min="1" value="1" inputmode="numeric" /></div>
+              <div class="field"><label for="bkGuests">Invitados (aprox.)</label><input id="bkGuests" type="number" min="1" inputmode="numeric" /></div>
+              <div class="field" id="qtyField"><label for="bkQty">Cantidad</label><input id="bkQty" type="number" min="1" value="1" inputmode="numeric" /></div>
             </div>
-            <button class="btn btn-dark btn-block" type="submit" id="bkSubmit" disabled>Reservar fechas</button>
-            <p class="form-msg" id="formMsg" role="status"></p>
-          </form>
+            <div class="wa-buttons" id="waButtons"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -171,16 +161,16 @@
     <div class="container">
       <div class="footer-top">
         <h2>¿Planeando tu evento? <em class="script">Conversemos.</em></h2>
-        <a href="https://wa.me/50661505000" target="_blank" rel="noopener" class="btn btn-light">Escribir por WhatsApp</a>
+        <a href="https://wa.me/50661505000?text=Hola%20Sailcloth%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener" class="btn btn-light">Escribir por WhatsApp</a>
       </div>
       <div class="footer-grid">
         <div>
           <p class="label">Reservas</p>
-          <a href="https://wa.me/50661505000" target="_blank" rel="noopener">(506) 6150-5000</a>
+          <a href="https://wa.me/50661505000?text=Hola%20Sailcloth%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener">(506) 6150-5000</a>
         </div>
         <div>
           <p class="label">Asesoría de bodas</p>
-          <a href="https://wa.me/50664313800" target="_blank" rel="noopener">(506) 6431-3800</a>
+          <a href="https://wa.me/50664313800?text=Hola%20Sailcloth%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener">(506) 6431-3800</a>
         </div>
         <div>
           <p class="label">Instagram</p>
@@ -198,7 +188,7 @@
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/50661505000" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <a class="wa-float" href="https://wa.me/50661505000?text=Hola%20Sailcloth%2C%20quiero%20informaci%C3%B3n%20para%20mi%20evento." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
   </a>
 
@@ -210,9 +200,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=3"></script>
-  <script src="js/data.js?v=3"></script>
-  <script src="js/store.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

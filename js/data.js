@@ -1,5 +1,5 @@
 /* Catálogo de productos.
-   units: cuántas unidades existen (inventario). Ajustar al inventario real. */
+   units: unidades disponibles; si es más de 1 se muestra el campo "Cantidad". */
 window.SAILCLOTH_PRODUCTS = [
   {
     id: "carpa-velera",
@@ -35,16 +35,4 @@ window.SAILCLOTH_PRODUCTS = [
     poster: "public/models/posters/bano-lujo.webp?v=3",
     units: 2,
   },
-];
-
-/* Fechas ocupadas (se editan aquí).
-   start_date / end_date: "AAAA-MM-DD", incluyen montaje y desmontaje. qty: unidades ocupadas. */
-window.SAILCLOTH_BOOKED = [
-  { product_id: "carpa-velera",   start_date: "2026-11-29", end_date: "2026-12-01", qty: 2 },
-  { product_id: "carpa-velera",   start_date: "2026-12-06", end_date: "2026-12-07", qty: 1 },
-  { product_id: "carpa-velera",   start_date: "2026-12-19", end_date: "2026-12-21", qty: 2 },
-  { product_id: "carpa-elegante", start_date: "2026-12-02", end_date: "2026-12-04", qty: 1 },
-  { product_id: "carpa-elegante", start_date: "2026-12-12", end_date: "2026-12-13", qty: 1 },
-  { product_id: "bano-lujo",      start_date: "2026-11-29", end_date: "2026-12-01", qty: 1 },
-  { product_id: "bano-lujo",      start_date: "2026-12-09", end_date: "2026-12-10", qty: 2 },
 ];
