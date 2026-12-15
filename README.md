@@ -14,7 +14,6 @@ Abrir http://localhost:5173
 - `js/data.js` — catálogo e **inventario** (`units`) de cada producto
 - `js/store.js` — lógica de disponibilidad y reservas
 - `js/config.js` — número de WhatsApp y meses reservables
-- `public/models/*.glb` — modelos 3D generados a partir de las fotos reales del Instagram
 - `public/photos/` — fotos reales de @sailcloth_eventos.cr en alta resolución, recortadas sin textos
 - `public/hd/` — originales en alta resolución descargados de Instagram (con sus textos)
 
