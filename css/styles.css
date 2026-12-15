@@ -147,12 +147,12 @@ em { font-style: italic; }
 /* Vista 3D: vitrina ----------------------------------------------------- */
 .vitrina { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); }
 .pieza { display: flex; flex-direction: column; align-items: flex-start; }
-.pieza-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; }
-.pieza-stage::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 6%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
-.pieza model-viewer { display: block; width: 100%; height: 100%; background: transparent; --poster-color: transparent; --progress-bar-color: transparent; pointer-events: none; }
-.pieza h3 { margin: 18px 0 14px; font: 400 1.6rem var(--serif); color: var(--brown); }
-.pieza.flash .pieza-stage { animation: flash 1.4s var(--ease); }
-@keyframes flash { 0%, 100% { transform: none; } 30% { transform: scale(1.04); } }
+.pieza-stage { margin: 0; width: 100%; aspect-ratio: 1280 / 696; overflow: hidden; background: var(--night); }
+.pieza-stage img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.pieza:hover .pieza-stage img { transform: scale(1.03); }
+.pieza h3 { margin: 18px 0 10px; font: 400 1.6rem var(--serif); color: var(--brown); }
+.pieza-specs { display: grid; gap: 4px; margin: 0 0 16px; padding: 0; list-style: none; font-size: .85rem; color: var(--muted); }
+.pieza-specs li::before { content: "— "; color: var(--gold); }
 
 /* Reservas --------------------------------------------------------------- */
 .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }

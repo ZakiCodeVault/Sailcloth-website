@@ -71,7 +71,7 @@
   document.addEventListener("click", (e) => {
     const view = e.target.closest("[data-view]");
     const book = e.target.closest("[data-book]");
-    if (view) { goTo(`#pieza-${view.dataset.view}`); showModel(view.dataset.view); }
+    if (view) goTo("#showroom");
     if (book) { selectProduct(book.dataset.book); goTo("#reservar"); }
   });
 
@@ -122,29 +122,17 @@
   $("#lbClose").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
-  /* ---------- Vista 3D: vitrina que gira sola ---------- */
+  /* ---------- Vista 3D: carpas en render ---------- */
   const vitrina = $("#vitrina");
-  vitrina.innerHTML = P.map((p, i) => `
-    <article class="pieza reveal" id="pieza-${p.id}" style="--d:${i * 0.12}s">
-      <div class="pieza-stage">
-        <model-viewer src="${p.model}" poster="${p.poster}" alt="Modelo 3D de ${esc(p.name)} girando"
-          auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none"
-          camera-orbit="30deg 80deg auto" field-of-view="22deg" disable-zoom disable-pan
-          shadow-intensity="1" shadow-softness="1" exposure="1.4" tone-mapping="neutral" environment-image="legacy"
-          loading="lazy" reveal="auto"></model-viewer>
-      </div>
-      <h3>${esc(p.name)}</h3>
-      <button type="button" class="link" data-book="${p.id}">Consultar fecha</button>
+  const waLink = (text) => `https://wa.me/${CFG.whatsapp[0].number}?text=${encodeURIComponent(text)}`;
+  vitrina.innerHTML = window.SAILCLOTH_TENTS.map((t, i) => `
+    <article class="pieza reveal" style="--d:${i * 0.12}s">
+      <figure class="pieza-stage"><img src="${t.image}" alt="Render 3D de ${esc(t.name)}, ${esc(t.size)}" loading="lazy" width="1280" height="696" /></figure>
+      <h3>${esc(t.name)}</h3>
+      <ul class="pieza-specs">${t.specs.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      <a class="link" href="${waLink(`Hola Sailcloth, quiero información sobre la ${t.name} (${t.size}).`)}" target="_blank" rel="noopener">Consultar</a>
     </article>`).join("");
   $$(".pieza", vitrina).forEach((el) => revealIO.observe(el));
-
-  function showModel(id) {
-    const el = $(`#pieza-${id}`);
-    if (!el) return;
-    el.classList.remove("flash");
-    void el.offsetWidth;
-    el.classList.add("flash");
-  }
 
   /* ---------- Calendario (todas las fechas disponibles) ---------- */
   const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];

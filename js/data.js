@@ -36,3 +36,43 @@ window.SAILCLOTH_PRODUCTS = [
     units: 2,
   },
 ];
+
+/* Carpas en render 3D (vitrina de la sección "Vista 3D").
+   Medidas tomadas de los renders: ancho × fondo, altura máxima y pared lateral. */
+window.SAILCLOTH_TENTS = [
+  {
+    id: "carpa-1-pico",
+    name: "Carpa 1 pico",
+    size: "15.4 × 15.4 m",
+    image: "public/renders/carpa-1-pico.jpg?v=1",
+    specs: ["15.4 × 15.4 m", "1 pico · altura 7.1 m", "Pared lateral 2.4 m", "Postes cada 3 m"],
+  },
+  {
+    id: "carpa-2-picos",
+    name: "Carpa 2 picos",
+    size: "21.4 × 15.4 m",
+    image: "public/renders/carpa-2-picos.jpg?v=1",
+    specs: ["21.4 × 15.4 m", "2 picos · altura 7.1 m", "Pared lateral 2.4 m", "Postes cada 3 m"],
+  },
+  {
+    id: "carpa-3-picos",
+    name: "Carpa 3 picos",
+    size: "27.4 × 15.4 m",
+    image: "public/renders/carpa-3-picos.jpg?v=1",
+    specs: ["27.4 × 15.4 m", "3 picos · altura 7.1 m", "Pared lateral 2.4 m", "Postes cada 3 m"],
+  },
+  {
+    id: "carpa-4-picos",
+    name: "Carpa 4 picos",
+    size: "33.4 × 15.4 m",
+    image: "public/renders/carpa-4-picos.jpg?v=1",
+    specs: ["33.4 × 15.4 m", "4 picos · altura 7.1 m", "Pared lateral 2.4 m", "Postes cada 3 m"],
+  },
+  {
+    id: "carpa-5-picos-paredes",
+    name: "Carpa 5 picos con paneles",
+    size: "39.4 × 15.4 m",
+    image: "public/renders/carpa-5-picos-paredes.jpg?v=1",
+    specs: ["39.4 × 15.4 m", "5 picos · altura 7.1 m", "Paneles laterales 2.4 m", "Postes cada 3 m"],
+  },
+];
